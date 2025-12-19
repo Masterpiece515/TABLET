@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать группу{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .form-group select[multiple] { min-height: 150px; }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>Редактировать группу</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <ul class="errorlist">
+                {% for error in form.name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.course.id_for_label }}">{{ form.course.label }}:</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+            <ul class="errorlist">
+                {% for error in form.course.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.specialty.id_for_label }}">{{ form.specialty.label }}:</label>
+        {{ form.specialty }}
+        {% if form.specialty.errors %}
+            <ul class="errorlist">
+                {% for error in form.specialty.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <ul class="errorlist">
+                {% for error in form.description.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.subjects.id_for_label }}">{{ form.subjects.label }}:</label>
+        {% if form.subjects.field.queryset.exists %}
+            {{ form.subjects }}
+            {% if form.subjects.help_text %}
+                <small style="display: block; margin-top: 5px; color: #6c757d;">{{ form.subjects.help_text }}</small>
+            {% endif %}
+        {% else %}
+            <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 4px; color: #856404; margin-top: 5px;">
+                <p style="margin: 0;">Предметы не найдены. Сначала создайте предметы в разделе <a href="{% url 'subjects_list' %}" style="color: #856404; text-decoration: underline;">Предметы</a>.</p>
+            </div>
+        {% endif %}
+        {% if form.subjects.errors %}
+            <ul class="errorlist">
+                {% for error in form.subjects.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-warning">Сохранить изменения</button>
+        <a href="{% url 'groups_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Редактировать группу{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .form-group select[multiple] { min-height: 150px; }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>Редактировать группу</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <ul class="errorlist">
+                {% for error in form.name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.course.id_for_label }}">{{ form.course.label }}:</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+            <ul class="errorlist">
+                {% for error in form.course.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.specialty.id_for_label }}">{{ form.specialty.label }}:</label>
+        {{ form.specialty }}
+        {% if form.specialty.errors %}
+            <ul class="errorlist">
+                {% for error in form.specialty.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <ul class="errorlist">
+                {% for error in form.description.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.subjects.id_for_label }}">{{ form.subjects.label }}:</label>
+        {% if form.subjects.field.queryset.exists %}
+            {{ form.subjects }}
+            {% if form.subjects.help_text %}
+                <small style="display: block; margin-top: 5px; color: #6c757d;">{{ form.subjects.help_text }}</small>
+            {% endif %}
+        {% else %}
+            <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 4px; color: #856404; margin-top: 5px;">
+                <p style="margin: 0;">Предметы не найдены. Сначала создайте предметы в разделе <a href="{% url 'subjects_list' %}" style="color: #856404; text-decoration: underline;">Предметы</a>.</p>
+            </div>
+        {% endif %}
+        {% if form.subjects.errors %}
+            <ul class="errorlist">
+                {% for error in form.subjects.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-warning">Сохранить изменения</button>
+        <a href="{% url 'groups_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Редактировать группу{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .form-group select[multiple] { min-height: 150px; }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>Редактировать группу</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <ul class="errorlist">
+                {% for error in form.name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.course.id_for_label }}">{{ form.course.label }}:</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+            <ul class="errorlist">
+                {% for error in form.course.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.specialty.id_for_label }}">{{ form.specialty.label }}:</label>
+        {{ form.specialty }}
+        {% if form.specialty.errors %}
+            <ul class="errorlist">
+                {% for error in form.specialty.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <ul class="errorlist">
+                {% for error in form.description.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.subjects.id_for_label }}">{{ form.subjects.label }}:</label>
+        {% if form.subjects.field.queryset.exists %}
+            {{ form.subjects }}
+            {% if form.subjects.help_text %}
+                <small style="display: block; margin-top: 5px; color: #6c757d;">{{ form.subjects.help_text }}</small>
+            {% endif %}
+        {% else %}
+            <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 4px; color: #856404; margin-top: 5px;">
+                <p style="margin: 0;">Предметы не найдены. Сначала создайте предметы в разделе <a href="{% url 'subjects_list' %}" style="color: #856404; text-decoration: underline;">Предметы</a>.</p>
+            </div>
+        {% endif %}
+        {% if form.subjects.errors %}
+            <ul class="errorlist">
+                {% for error in form.subjects.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-warning">Сохранить изменения</button>
+        <a href="{% url 'groups_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Редактировать группу{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .form-group select[multiple] { min-height: 150px; }
+    .form-group textarea { height: 100px; resize: vertical; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>Редактировать группу</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <ul class="errorlist">
+                {% for error in form.name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.course.id_for_label }}">{{ form.course.label }}:</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+            <ul class="errorlist">
+                {% for error in form.course.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.specialty.id_for_label }}">{{ form.specialty.label }}:</label>
+        {{ form.specialty }}
+        {% if form.specialty.errors %}
+            <ul class="errorlist">
+                {% for error in form.specialty.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <ul class="errorlist">
+                {% for error in form.description.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.subjects.id_for_label }}">{{ form.subjects.label }}:</label>
+        {% if form.subjects.field.queryset.exists %}
+            {{ form.subjects }}
+            {% if form.subjects.help_text %}
+                <small style="display: block; margin-top: 5px; color: #6c757d;">{{ form.subjects.help_text }}</small>
+            {% endif %}
+        {% else %}
+            <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 4px; color: #856404; margin-top: 5px;">
+                <p style="margin: 0;">Предметы не найдены. Сначала создайте предметы в разделе <a href="{% url 'subjects_list' %}" style="color: #856404; text-decoration: underline;">Предметы</a>.</p>
+            </div>
+        {% endif %}
+        {% if form.subjects.errors %}
+            <ul class="errorlist">
+                {% for error in form.subjects.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-warning">Сохранить изменения</button>
+        <a href="{% url 'groups_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+

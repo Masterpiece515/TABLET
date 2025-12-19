@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить предмет{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-danger { background: #dc3545; }
+    .btn-secondary { background: #6c757d; }
+    .confirmation { background: #fff3cd; border: 1px solid #ffc107; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Удалить предмет</h1>
+
+<div class="confirmation">
+    <p>Вы уверены, что хотите удалить предмет <strong>{{ object.title }}</strong>?</p>
+    <p>Это действие нельзя отменить.</p>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'subjects_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Удалить предмет{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-danger { background: #dc3545; }
+    .btn-secondary { background: #6c757d; }
+    .confirmation { background: #fff3cd; border: 1px solid #ffc107; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Удалить предмет</h1>
+
+<div class="confirmation">
+    <p>Вы уверены, что хотите удалить предмет <strong>{{ object.title }}</strong>?</p>
+    <p>Это действие нельзя отменить.</p>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'subjects_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Удалить предмет{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-danger { background: #dc3545; }
+    .btn-secondary { background: #6c757d; }
+    .confirmation { background: #fff3cd; border: 1px solid #ffc107; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Удалить предмет</h1>
+
+<div class="confirmation">
+    <p>Вы уверены, что хотите удалить предмет <strong>{{ object.title }}</strong>?</p>
+    <p>Это действие нельзя отменить.</p>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'subjects_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}Удалить предмет{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-danger { background: #dc3545; }
+    .btn-secondary { background: #6c757d; }
+    .confirmation { background: #fff3cd; border: 1px solid #ffc107; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Удалить предмет</h1>
+
+<div class="confirmation">
+    <p>Вы уверены, что хотите удалить предмет <strong>{{ object.title }}</strong>?</p>
+    <p>Это действие нельзя отменить.</p>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'subjects_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+

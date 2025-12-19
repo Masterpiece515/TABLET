@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Расписание{% endblock %}
+
+{% block content %}
+<style>
+    .schedule-container { margin-top: 20px; }
+    .schedule-day { margin-bottom: 30px; }
+    .day-header { background: #007bff; color: white; padding: 12px; font-weight: bold; border-radius: 4px 4px 0 0; }
+    .schedule-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    .schedule-table th, .schedule-table td { padding: 10px; text-align: left; border: 1px solid #dee2e6; }
+    .schedule-table th { background: #f8f9fa; font-weight: bold; }
+    .schedule-table tr:nth-child(even) { background: #f8f9fa; }
+    .btn { background: #007bff; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 2px; }
+    .btn-success { background: #28a745; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-danger { background: #dc3545; }
+    .header-actions { margin-bottom: 20px; }
+</style>
+
+<h1>Расписание занятий</h1>
+
+<div class="header-actions">
+    <a href="{% url 'schedule_add' %}" class="btn btn-success">Добавить занятие</a>
+</div>
+
+<div class="schedule-container">
+    {% if schedules %}
+        {% regroup schedules by day_of_week as schedules_by_day %}
+        {% for day_group in schedules_by_day %}
+            <div class="schedule-day">
+                <div class="day-header">
+                    {% for day_code, day_name in days %}
+                        {% if day_code == day_group.grouper %}
+                            {{ day_name }}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Группа</th>
+                            <th>Урок</th>
+                            <th>Предмет</th>
+                            <th>Преподаватель</th>
+                            <th>Кабинет</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for schedule in day_group.list %}
+                        <tr>
+                            <td>{{ schedule.group.name }}</td>
+                            <td>{{ schedule.lesson_number }}</td>
+                            <td>{{ schedule.subject.title }}</td>
+                            <td>
+                                {% if schedule.teacher %}
+                                    {{ schedule.teacher.user.last_name }} {{ schedule.teacher.user.first_name }}
+                                {% else %}
+                                    <span style="color: #6c757d;">Не назначен</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ schedule.classroom|default:"—" }}</td>
+                            <td>
+                                <a href="{% url 'schedule_edit' schedule.pk %}" class="btn btn-warning">Редактировать</a>
+                                <a href="{% url 'schedule_delete' schedule.pk %}" class="btn btn-danger" onclick="return confirm('Удалить занятие?')">Удалить</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Расписание пусто. <a href="{% url 'schedule_add' %}">Добавьте первое занятие</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Расписание пусто. <a href="{% url 'schedule_add' %}">Добавьте первое занятие</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Расписание пусто. <a href="{% url 'schedule_add' %}">Добавьте первое занятие</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Расписание пусто. <a href="{% url 'schedule_add' %}">Добавьте первое занятие</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <!-- Расписание по группам -->
+    <div class="card">
+        <h3> Расписание по группам</h3>
+        
+        {% if groups %}
+            <div style="margin-top: 20px;">
+                {% for group in groups %}
+                    <div style="padding: 15px; border: 1px solid #222; border-radius: 8px; margin-bottom: 10px; cursor: pointer;" 
+                         onclick="window.location.href='{% url 'group_schedule' group.pk %}'">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>{{ group.name }}</strong>
+                                <br>
+                                <small style="color: #777;">{{ group.student_set.count }} студентов</small>
+                            </div>
+                            <div style="color: #777;">→</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center" style="padding: 40px; color: #777;">
+                <h4>📝 Группы не найдены</h4>
+                <p>Пока нет групп для отображения расписания.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Расписание по преподавателям -->
+    <div class="card">
+        <h3>👨‍🏫 Расписание по преподавателям</h3>
+        
+        {% if teachers %}
+            <div style="margin-top: 20px;">
+                {% for teacher in teachers %}
+                    <div style="padding: 15px; border: 1px solid #222; border-radius: 8px; margin-bottom: 10px; cursor: pointer;" 
+                         onclick="window.location.href='{% url 'teacher_schedule' teacher.pk %}'">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>{{ teacher.user.get_full_name|default:teacher.user.username }}</strong>
+                                <br>
+                                <small style="color: #777;">{{ teacher.position }}</small>
+                            </div>
+                            <div style="color: #777;">→</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center" style="padding: 40px; color: #777;">
+                <h4>📝 Преподаватели не найдены</h4>
+                <p>Пока нет преподавателей для отображения расписания.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

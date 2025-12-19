@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Студенты{% endblock %}
+
+{% block content %}
+    <style>
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #218838; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-info { background: #17a2b8; }
+        .btn-info:hover { background: #138496; }
+        .student-list { margin-top: 30px; }
+        .student-item { background: #f8f9fa; padding: 15px; margin-bottom: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .student-info { flex: 1; }
+        .student-actions { display: flex; gap: 10px; }
+        .header-actions { margin-bottom: 20px; }
+    </style>
+
+        <h1>Список студентов</h1>
+        
+        <div class="header-actions">
+            <a href="{% url 'add_student' %}" class="btn btn-success">Добавить студента</a>
+        </div>
+
+        <div class="student-list">
+            {% if objects %}
+                {% for student in objects %}
+                <div class="student-item">
+                    <div class="student-info">
+                <strong>{{ student.user.last_name }} {{ student.user.first_name }}</strong><br>
+                        <small>Группа: {{ student.Group.name|default:"—" }}</small>
+                    </div>
+                    <div class="student-actions">
+                <a href="{% url 'student_detail' student.user.id %}" class="btn btn-info">Просмотр</a>
+                <a href="{% url 'edit_student' student.user.id %}" class="btn btn-warning">Редактировать</a>
+                <a href="{% url 'delete_student' student.user.id %}" class="btn btn-danger" onclick="return confirm('Удалить студента?')">Удалить</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Студенты не найдены. <a href="{% url 'add_student' %}">Добавьте первого студента</a>.</p>
+            {% endif %}
+        </div>
+{% endblock %}
+    </main>
+    <footer>
+        Простой интерфейс для управления студентами.
+    </footer>
+</body>
+</html>

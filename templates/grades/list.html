@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Журнал оценок{% endblock %}
+
+{% block content %}
+<style>
+    .grades-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .grades-table th, .grades-table td { padding: 12px; text-align: left; border: 1px solid #dee2e6; }
+    .grades-table th { background: #f8f9fa; font-weight: bold; }
+    .grades-table tr:nth-child(even) { background: #f8f9fa; }
+    .grade-value { font-weight: bold; font-size: 1.1em; color: #007bff; }
+</style>
+
+<h1>Журнал оценок</h1>
+
+{% if grades %}
+    <table class="grades-table">
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Студент</th>
+                <th>Предмет</th>
+                <th>Оценка</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.date|date:"d.m.Y" }}</td>
+                <td>{{ grade.student.user.last_name }} {{ grade.student.user.first_name }}</td>
+                <td>{{ grade.subject.title }}</td>
+                <td class="grade-value">{{ grade.value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 20px;">
+        <p style="margin: 0; color: #6c757d;">Оценки не найдены.</p>
+        <p style="margin: 10px 0 0 0; color: #6c757d; font-size: 0.9em;">
+            Оценки добавляются преподавателями через журнал успеваемости. 
+            Для добавления оценок войдите как преподаватель и выберите предмет и группу.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}
+
+    </table>
+{% else %}
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 20px;">
+        <p style="margin: 0; color: #6c757d;">Оценки не найдены.</p>
+        <p style="margin: 10px 0 0 0; color: #6c757d; font-size: 0.9em;">
+            Оценки добавляются преподавателями через журнал успеваемости. 
+            Для добавления оценок войдите как преподаватель и выберите предмет и группу.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}
+
+    </table>
+{% else %}
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 20px;">
+        <p style="margin: 0; color: #6c757d;">Оценки не найдены.</p>
+        <p style="margin: 10px 0 0 0; color: #6c757d; font-size: 0.9em;">
+            Оценки добавляются преподавателями через журнал успеваемости. 
+            Для добавления оценок войдите как преподаватель и выберите предмет и группу.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}
+
+    </table>
+{% else %}
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6; margin-top: 20px;">
+        <p style="margin: 0; color: #6c757d;">Оценки не найдены.</p>
+        <p style="margin: 10px 0 0 0; color: #6c757d; font-size: 0.9em;">
+            Оценки добавляются преподавателями через журнал успеваемости. 
+            Для добавления оценок войдите как преподаватель и выберите предмет и группу.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>📊 Журнал оценок</h1>
+</div>
+
+{% if groups %}
+    <div class="card">
+        <h3>📚 Выберите группу</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+            {% for group in groups %}
+            <div class="card" style="cursor: pointer; transition: transform 0.3s;" onclick="window.location.href='{% url 'group_grades' group.pk %}'">
+                <h4>{{ group.name }}</h4>
+                <p style="color: #666; margin: 10px 0;">{{ group.description|truncatewords:15 }}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="background: #667eea; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px;">
+                        {{ group.student_set.count }} студентов
+                    </span>
+                    <span style="color: #27ae60; font-weight: bold;">→</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% else %}
+    <div class="card text-center">
+        <h3>📝 Группы не найдены</h3>
+        <p>У вас нет доступа к группам или группы не созданы.</p>
+    </div>
+{% endif %}
+{% endblock %}

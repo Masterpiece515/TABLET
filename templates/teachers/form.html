@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-success { background: #28a745; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.user.id_for_label }}">{{ form.user.label }}:</label>
+        {{ form.user }}
+        {% if form.user.errors %}
+            <ul class="errorlist">
+                {% for error in form.user.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn {% if object %}btn-warning{% else %}btn-success{% endif %}">
+            {% if object %}Сохранить изменения{% else %}Добавить преподавателя{% endif %}
+        </button>
+        <a href="{% url 'teachers_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-success { background: #28a745; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.user.id_for_label }}">{{ form.user.label }}:</label>
+        {{ form.user }}
+        {% if form.user.errors %}
+            <ul class="errorlist">
+                {% for error in form.user.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn {% if object %}btn-warning{% else %}btn-success{% endif %}">
+            {% if object %}Сохранить изменения{% else %}Добавить преподавателя{% endif %}
+        </button>
+        <a href="{% url 'teachers_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-success { background: #28a745; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.user.id_for_label }}">{{ form.user.label }}:</label>
+        {{ form.user }}
+        {% if form.user.errors %}
+            <ul class="errorlist">
+                {% for error in form.user.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn {% if object %}btn-warning{% else %}btn-success{% endif %}">
+            {% if object %}Сохранить изменения{% else %}Добавить преподавателя{% endif %}
+        </button>
+        <a href="{% url 'teachers_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block title %}{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-success { background: #28a745; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .form-actions { margin-top: 20px; }
+    .errorlist { color: #dc3545; margin: 5px 0; }
+    .errorlist li { list-style: none; }
+</style>
+
+<h1>{% if object %}Редактировать преподавателя{% else %}Добавить преподавателя{% endif %}</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.user.id_for_label }}">{{ form.user.label }}:</label>
+        {{ form.user }}
+        {% if form.user.errors %}
+            <ul class="errorlist">
+                {% for error in form.user.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn {% if object %}btn-warning{% else %}btn-success{% endif %}">
+            {% if object %}Сохранить изменения{% else %}Добавить преподавателя{% endif %}
+        </button>
+        <a href="{% url 'teachers_list' %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}
+
+

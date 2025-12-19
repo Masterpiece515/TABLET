@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Детали преподавателя{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-secondary { background: #6c757d; }
+    .teacher-details { background: #f8f9fa; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .detail-row { margin-bottom: 15px; }
+    .detail-label { font-weight: bold; color: #495057; }
+    .detail-value { color: #212529; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Детали преподавателя</h1>
+
+<div class="teacher-details">
+    <div class="detail-row">
+        <span class="detail-label">Фамилия:</span>
+        <span class="detail-value">{{ teacher.user.last_name }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Имя:</span>
+        <span class="detail-value">{{ teacher.user.first_name }}</span>
+    </div>
+    {% if teacher.user.email %}
+    <div class="detail-row">
+        <span class="detail-label">Email:</span>
+        <span class="detail-value">{{ teacher.user.email }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<div class="actions">
+    <a href="{% url 'teacher_edit' teacher.pk %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-danger" onclick="return confirm('Удалить преподавателя?')">Удалить</a>
+    <a href="{% url 'teachers_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+    <!-- Информация о преподавателе -->
+    <div class="card">
+        <div class="text-center mb-3">
+            {% if teacher.photo %}
+                <img src="{{ teacher.photo.url }}" alt="Фото преподавателя" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+            {% else %}
+                <div style="width: 150px; height: 150px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 4em;">
+                    👨‍🏫
+                </div>
+            {% endif %}
+            <h2>{{ teacher.user.get_full_name|default:teacher.user.username }}</h2>
+            <p style="color: #666;">{{ teacher.user.email|default:"Email не указан" }}</p>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>📋 Основная информация</h3>
+            <div style="margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                    <strong>Должность:</strong>
+                    <span>{{ teacher.position }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                    <strong>Дата создания:</strong>
+                    <span>{{ teacher.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                    <strong>Логин:</strong>
+                    <span>{{ teacher.user.username }}</span>
+                </div>
+            </div>
+        </div>
+
+        {% if teacher.description %}
+        <div style="margin-top: 20px;">
+            <h3>📝 Характеристика</h3>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                {{ teacher.description|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Группы и предметы преподавателя -->
+    <div class="card">
+        <h3>📚 Группы и предметы</h3>
+        
+        {% if teacher_groups %}
+            <div style="margin-top: 20px;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Группа</th>
+                            <th>Предмет</th>
+                            <th>Дата назначения</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for teacher_group in teacher_groups %}
+                        <tr>
+                            <td>
+                                <span style="background: #667eea; color: white; padding: 5px 10px; border-radius: 12px; font-size: 12px;">
+                                    {{ teacher_group.group.name }}
+                                </span>
+                            </td>
+                            <td>
+                                <span style="background: #27ae60; color: white; padding: 5px 10px; border-radius: 12px; font-size: 12px;">
+                                    {{ teacher_group.subject.name }}
+                                </span>
+                            </td>
+                            <td>{{ teacher_group.created_at|date:"d.m.Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center" style="padding: 40px; color: #666;">
+                <h4>📝 Группы не назначены</h4>
+                <p>Этот преподаватель пока не назначен ни на одну группу.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Детали группы{% endblock %}
+
+{% block content %}
+<style>
+    .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+    .btn-warning { background: #ffc107; color: #212529; }
+    .btn-danger { background: #dc3545; }
+    .btn-secondary { background: #6c757d; }
+    .group-details { background: #f8f9fa; padding: 20px; border-radius: 4px; margin: 20px 0; }
+    .detail-row { margin-bottom: 15px; }
+    .detail-label { font-weight: bold; color: #495057; }
+    .detail-value { color: #212529; }
+    .actions { margin-top: 20px; }
+</style>
+
+<h1>Детали группы</h1>
+
+<div class="group-details">
+    <div class="detail-row">
+        <span class="detail-label">Название группы:</span>
+        <span class="detail-value">{{ group.name }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Курс:</span>
+        <span class="detail-value">{{ group.course }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Специальность:</span>
+        <span class="detail-value">{{ group.specialty }}</span>
+    </div>
+    {% if group.description %}
+    <div class="detail-row">
+        <span class="detail-label">Описание:</span>
+        <span class="detail-value">{{ group.description }}</span>
+    </div>
+    {% endif %}
+    <div class="detail-row">
+        <span class="detail-label">Предметы:</span>
+        <span class="detail-value">
+            {% if group.subjects.all %}
+                {% for subject in group.subjects.all %}
+                    <span style="display: inline-block; background: #e9ecef; padding: 4px 8px; margin: 2px; border-radius: 4px; font-size: 0.9em;">{{ subject.title }}</span>
+                {% endfor %}
+            {% else %}
+                <span style="color: #6c757d;">Предметы не назначены</span>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<div class="actions">
+    <a href="{% url 'edit_group' group.id %}" class="btn btn-warning">Редактировать</a>
+    <a href="{% url 'delete_group' group.id %}" class="btn btn-danger" onclick="return confirm('Удалить группу?')">Удалить</a>
+    <a href="{% url 'groups_list' %}" class="btn btn-secondary">Назад к списку</a>
+</div>
+{% endblock %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали группы</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fafafa; color: #222; }
+        header { background: #333; color: #fff; padding: 12px 16px; }
+        nav a { color: #fff; margin-right: 12px; text-decoration: none; }
+        main { max-width: 600px; margin: 24px auto; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 24px; }
+        h1 { margin-top: 0; }
+        footer { text-align: center; color: #666; padding: 16px; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #5a6268; }
+        .group-details { background: #f8f9fa; padding: 20px; border-radius: 4px; margin: 20px 0; }
+        .detail-row { margin-bottom: 15px; }
+        .detail-label { font-weight: bold; color: #495057; }
+        .detail-value { color: #212529; }
+        .actions { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/students/">Студенты</a>
+            <a href="/teachers/">Преподаватели</a>
+            <a href="/groups/">Группы</a>
+            <a href="/subjects/">Предметы</a>
+            <a href="/schedule/">Расписание</a>
+            <a href="/grades/">Оценки</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Детали группы</h1>
+        
+        <div class="group-details">
+            <div class="detail-row">
+                <span class="detail-label">Название группы:</span>
+                <span class="detail-value">{{ group.name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Курс:</span>
+                <span class="detail-value">{{ group.course }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Специальность:</span>
+                <span class="detail-value">{{ group.specialty }}</span>
+            </div>
+            {% if group.description %}
+            <div class="detail-row">
+                <span class="detail-label">Описание:</span>
+                <span class="detail-value">{{ group.description }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'edit_group' group.id %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'delete_group' group.id %}" class="btn btn-danger" onclick="return confirm('Удалить группу?')">Удалить</a>
+            <a href="{% url 'groups_list' %}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </main>
+    <footer>
+        Простой интерфейс для управления группами.
+    </footer>
+</body>
+</html>
